@@ -80,11 +80,13 @@ foreach ($arch in $Architectures) {
     Copy-Item -Path (Join-Path $repoRoot "THIRD_PARTY_NOTICES.md") -Destination $stagingDir -Force
 
     Write-Output "Building $msiPath ..."
+    $iconPath = Join-Path $repoRoot "assets\windows\ocula.ico"
     & $wixCmd.Source build $wxsPath `
         -arch $spec.WixArch `
         -d "ProductVersion=$Version" `
         -d "ProgramFilesDir=$($spec.ProgFiles)" `
         -d "PayloadDir=$stagingDir" `
+        -d "IconPath=$iconPath" `
         -o $msiPath
     if ($LASTEXITCODE -ne 0) { throw "wix build failed for $key (exit $LASTEXITCODE)." }
 

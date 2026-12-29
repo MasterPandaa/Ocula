@@ -13,7 +13,7 @@
         DowngradeErrorMessage="A newer version of Ocula is already installed."
         Schedule="afterInstallInitialize" />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
-    <Icon Id="OculaIcon.ico" SourceFile="..\..\assets\windows\ocula.ico" />
+    <Icon Id="OculaIcon.ico" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="OculaIcon.ico" />
 
     <StandardDirectory Id="$(var.ProgramFilesDir)">
