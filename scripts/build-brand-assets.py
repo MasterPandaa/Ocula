@@ -262,8 +262,8 @@ def make_github_banner_html(app_icon_svg: str, lockup_dark_svg: str) -> str:
     display: flex; align-items: center; justify-content: center;
   }}
   .wrap {{
-    display: flex; align-items: center; gap: 64px;
-    padding: 0 96px; width: 100%;
+    display: flex; align-items: center; justify-content: center; gap: 60px;
+    padding: 80px 96px; max-width: 100%;
   }}
   .icon-box {{
     width: 208px; height: 208px; flex-shrink: 0;
