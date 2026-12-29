@@ -10,10 +10,6 @@ on:
         description: "Release version (4-part, e.g. 0.1.0.0)"
         default: "0.1.0.0"
         required: true
-      include_x86:
-        description: "Include 32-bit x86 build (requires OCULA_FFMPEG_X86_URL)"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -28,10 +24,7 @@ jobs:
             target: x86_64-pc-windows-msvc
           - arch: arm64
             target: aarch64-pc-windows-msvc
-          - arch: x86
-            target: i686-pc-windows-msvc
 
-    if: matrix.arch != 'x86' || inputs.include_x86
     runs-on: windows-2022
 
     steps:
@@ -54,16 +47,7 @@ jobs:
       - name: Fetch LGPL FFmpeg (${{ matrix.arch }})
         shell: pwsh
         run: |
-          if ("${{ matrix.arch }}" -eq "x86") {
-            Write-Output "Provide x86 minimal LGPL FFmpeg archive via OCULA_FFMPEG_X86_URL secret/var."
-            if ($env:OCULA_FFMPEG_X86_URL) {
-              .\scripts\fetch-ffmpeg-lgpl.ps1 -Arch x86 -Url $env:OCULA_FFMPEG_X86_URL -ExpectedSha256 $env:OCULA_FFMPEG_X86_SHA256
-            } else {
-              throw "OCULA_FFMPEG_X86_URL is not configured."
-            }
-          } else {
-            .\scripts\fetch-ffmpeg-lgpl.ps1 -Arch "${{ matrix.arch }}"
-          }
+          .\scripts\fetch-ffmpeg-lgpl.ps1 -Arch "${{ matrix.arch }}"
 
       - name: Build release artifacts (${{ matrix.arch }})
         shell: pwsh
@@ -115,6 +99,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = "${{ github.ref_name }}"
+          $repo = "${{ github.repository }}"
           $files = Get-ChildItem -Path "release-assets" -File | Sort-Object Name
           if ($files.Count -eq 0) {
             throw "No release artifacts found to publish."
@@ -126,8 +111,8 @@ jobs:
           }
           Set-Content -Path "release-assets/SHA256SUMS.txt" -Value ($sumLines -join "`n") -Encoding ASCII
 
-          $notes = @"
-          ## Ocula $tag
+          $notesTemplate = @'
+          ## Ocula __TAG__
 
           Native Windows Shell, WIC, and Media Foundation codec extensions in Rust for File Explorer, Windows Photos, and Windows Media Player (**0 MB idle RAM**, 100% offline).
 
@@ -145,10 +130,11 @@ jobs:
           - 9 FFmpeg LGPL video codec families with D3D11VA hardware acceleration and software fallback: HEVC/H.265, AV1, VP9, MPEG-2, FLV, ProRes, DNxHD/DNxHR, RealMedia, Ogg Theora.
           - Non-destructive installation with automatic backup/restore of prior `ShellEx` and `Content Type` keys under `Software\Ocula\Backup`.
 
-          See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) and [THIRD_PARTY_NOTICES.md](https://github.com/${{ github.repository }}/blob/main/THIRD_PARTY_NOTICES.md) for full details and licensing notices.
-          "@
+          See [CHANGELOG.md](https://github.com/__REPO__/blob/main/CHANGELOG.md) and [THIRD_PARTY_NOTICES.md](https://github.com/__REPO__/blob/main/THIRD_PARTY_NOTICES.md) for full details and licensing notices.
+          '@
+          $notes = $notesTemplate.Replace('__TAG__', $tag).Replace('__REPO__', $repo)
           [System.IO.File]::WriteAllText((Join-Path $PWD "release-notes.md"), $notes, [System.Text.UTF8Encoding]::new($false))
 
           $assetPaths = (Get-ChildItem -Path "release-assets" -File | Sort-Object Name | ForEach-Object { $_.FullName })
-          gh release create $tag @assetPaths --repo "${{ github.repository }}" --title "Ocula $tag" --notes-file "release-notes.md"
+          gh release create $tag @assetPaths --repo $repo --title "Ocula $tag" --notes-file "release-notes.md"
           Remove-Item -Path "release-notes.md" -Force
