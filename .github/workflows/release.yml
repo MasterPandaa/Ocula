@@ -1,6 +1,9 @@
 name: Ocula Multi-Format Windows Release
 
 on:
+  push:
+    tags:
+      - "v*"
   workflow_dispatch:
     inputs:
       version:
@@ -70,12 +73,82 @@ jobs:
       - name: Pack .zip, .msi, .exe, and .msix (${{ matrix.arch }})
         shell: pwsh
         run: |
-          $ver = "${{ github.event.inputs.version || '0.1.0.0' }}"
+          $raw = if ("${{ github.ref_type }}" -eq "tag") {
+            "${{ github.ref_name }}".TrimStart('v')
+          } else {
+            "${{ inputs.version || '0.1.0.0' }}".TrimStart('v')
+          }
+          $parts = @($raw.Split('.'))
+          while ($parts.Count -lt 4) { $parts += '0' }
+          $ver = ($parts[0..3] -join '.')
+          Write-Output "Packaging version $ver for ${{ matrix.arch }}"
           .\packaging\build-all-releases.ps1 -Architectures @("${{ matrix.arch }}") -Formats @("zip", "msi", "exe", "msix") -Version $ver -SkipCargoBuild
+          Copy-Item -Path "target/release-msix/*.msix" -Destination "target/release-dist/" -Force
 
       - uses: actions/upload-artifact@v4
         with:
           name: ocula-${{ matrix.arch }}-packages
           path: |
-            target/release-dist/*
-            target/release-msix/*
+            target/release-dist/*.exe
+            target/release-dist/*.msi
+            target/release-dist/*.msix
+            target/release-dist/*.zip
+
+  publish-release:
+    needs: build-packages
+    if: startsWith(github.ref, 'refs/tags/v') && needs.build-packages.result == 'success'
+    runs-on: windows-2022
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate unified SHA256SUMS.txt and publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $files = Get-ChildItem -Path "release-assets" -File | Sort-Object Name
+          if ($files.Count -eq 0) {
+            throw "No release artifacts found to publish."
+          }
+
+          $sumLines = foreach ($f in $files) {
+            $h = (Get-FileHash -Algorithm SHA256 -Path $f.FullName).Hash.ToLowerInvariant()
+            "$h  $($f.Name)"
+          }
+          Set-Content -Path "release-assets/SHA256SUMS.txt" -Value ($sumLines -join "`n") -Encoding ASCII
+
+          $notes = @"
+          ## Ocula $tag
+
+          Native Windows Shell, WIC, and Media Foundation codec extensions in Rust for File Explorer, Windows Photos, and Windows Media Player (**0 MB idle RAM**, 100% offline).
+
+          ### Downloads
+          Pick the installer matching your Windows architecture (`x64` for standard 64-bit Windows, `arm64` for Windows on ARM):
+
+          - **`.exe` Setup**: Recommended interactive wizard with repair/uninstall support and `/SILENT` mode.
+          - **`.msi`**: Enterprise and GPO deployment package.
+          - **`.msix`**: Atomic AppContainer package.
+          - **`.zip`**: Portable plug-and-play archive (`Install-Ocula.cmd` / `Uninstall-Ocula.cmd`).
+          - **`SHA256SUMS.txt`**: SHA-256 verification checksums for every archive and installer.
+
+          ### Highlights
+          - 9 pure-Rust image decoder families (`#![forbid(unsafe_code)]`): HEIC/HEIF, WebP, AVIF, Camera RAW, PSD/PSB, AI, EPS, SVG/SVGZ, JPEG XL.
+          - 9 FFmpeg LGPL video codec families with D3D11VA hardware acceleration and software fallback: HEVC/H.265, AV1, VP9, MPEG-2, FLV, ProRes, DNxHD/DNxHR, RealMedia, Ogg Theora.
+          - Non-destructive installation with automatic backup/restore of prior `ShellEx` and `Content Type` keys under `Software\Ocula\Backup`.
+
+          See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) and [THIRD_PARTY_NOTICES.md](https://github.com/${{ github.repository }}/blob/main/THIRD_PARTY_NOTICES.md) for full details and licensing notices.
+          "@
+          [System.IO.File]::WriteAllText((Join-Path $PWD "release-notes.md"), $notes, [System.Text.UTF8Encoding]::new($false))
+
+          $assetPaths = (Get-ChildItem -Path "release-assets" -File | Sort-Object Name | ForEach-Object { $_.FullName })
+          gh release create $tag @assetPaths --repo "${{ github.repository }}" --title "Ocula $tag" --notes-file "release-notes.md"
+          Remove-Item -Path "release-notes.md" -Force

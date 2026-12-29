@@ -7,6 +7,7 @@
 **Native Windows codec extensions in Rust for File Explorer, Windows Photos, and Windows Media Player.**
 
 [![CI](https://github.com/MasterPandaa/Ocula/actions/workflows/ci.yml/badge.svg)](https://github.com/MasterPandaa/Ocula/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/MasterPandaa/Ocula?style=flat-square&color=2B7FFF)](https://github.com/MasterPandaa/Ocula/releases/latest)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-2B7FFF.svg?style=flat-square)](LICENSE-MIT)
 [![Rust: 1.92+](https://img.shields.io/badge/Rust-1.92%2B-DEA584.svg?style=flat-square)](#building-from-source)
 [![OS: Windows 10/11](https://img.shields.io/badge/OS-Windows%2010%2F11-0078D6.svg?style=flat-square)](#installation)
