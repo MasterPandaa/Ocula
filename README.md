@@ -18,7 +18,7 @@
 
 Windows leaves blank icons for `.heic`, `.jxl`, `.psd`, `.svg`, Camera RAW, `.mkv`, and ProRes `.mov` files. Opening them usually forces a Microsoft Store codec prompt or a bloated third-party media suite.
 
-Ocula fixes this inside the OS layer. Written in Rust (`windows-rs`), it plugs directly into **Windows Shell**, **Windows Imaging Component (WIC)**, and **Media Foundation**. Double-click a file in File Explorer, and it opens straight in Windows Photos or Windows Media Player. No tray app. No background daemon. **0 MB idle RAM**.
+Ocula fixes this inside the OS layer. It is a free, open-source Windows codec extension suite written in Rust (`windows-rs`) that plugs directly into **Windows Shell**, **Windows Imaging Component (WIC)**, and **Media Foundation**. Double-click a file in File Explorer, and it opens straight in Windows Photos or Windows Media Player. No tray app. No background daemon. **0 MB idle RAM**.
 
 ---
 
@@ -113,7 +113,7 @@ tests/fixtures/             # 37 valid, truncated, corrupt, and bomb fixtures (~
 
 ## Installation
 
-Pick the package matching your Windows architecture (`x64` for standard 64-bit Windows, `arm64` for Windows on ARM, `x86` for 32-bit Windows):
+Download the latest binaries and `SHA256SUMS.txt` from **[GitHub Releases](https://github.com/MasterPandaa/Ocula/releases/latest)** and pick the package matching your Windows architecture (`x64` for standard 64-bit Windows, `arm64` for Windows on ARM, `x86` for 32-bit Windows):
 
 | Format | Usage |
 | :--- | :--- |
@@ -152,6 +152,25 @@ To shrink installers from ~60 MB down to ~15-25 MB, run [`.github/workflows/buil
 - **Vector and print formats**: `.ai` files saved without "Create PDF Compatible File" and `.eps` files lacking an embedded TIFF/WMF/EPSI preview return a clean decode error by design.
 - **Explorer Preview Pane**: `IThumbnailProvider` and `IPropertyStore` are implemented; `IPreviewHandler` is not yet included in `0.1.0`.
 - **SmartScreen and signing**: Public binaries should be signed with Azure Trusted Signing or an OV/EV Authenticode certificate. See [`packaging/signing/SIGNING_AND_SMARTSCREEN.md`](packaging/signing/SIGNING_AND_SMARTSCREEN.md).
+
+---
+
+## Frequently Asked Questions
+
+### Is Ocula a free alternative to the Microsoft Store HEVC and HEIF extensions?
+Yes. Ocula is MIT/Apache-2.0 open-source software (with dynamically linked LGPL FFmpeg) that enables HEIC, HEIF, AVIF, WebP, JPEG XL, PSD, SVG, Camera RAW, HEVC, AV1, VP9, and ProRes directly in Windows File Explorer, Windows Photos, and Windows Media Player with no Microsoft Store purchase required.
+
+### Does Ocula run a background service or add startup overhead?
+No. Ocula installs zero background daemons, tray icons, or context-menu entries. Windows loads its COM and WinRT DLLs on demand and unloads them once `DllCanUnloadNow() == S_OK`, keeping idle RAM at `0 MB`.
+
+### Can a corrupt or malicious image or video crash File Explorer?
+Ocula isolates shell handlers inside `dllhost.exe` (`DllSurrogate`), enforces `#![forbid(unsafe_code)]` across all 9 pure-Rust image decoders, wraps every COM/WinRT/C-ABI boundary in `std::panic::catch_unwind`, and caps decoding at `32,768 px` per axis and `512 MiB` with timeouts.
+
+### Does Ocula collect telemetry or connect to the internet?
+Never. Ocula runs 100% offline. Networking crates (`reqwest`, `hyper`, `ureq`, `surf`, `curl`) are banned in `deny.toml`, FFmpeg runs with `protocol_whitelist=none`, and SVG decoding blocks external URLs and local filesystem paths in `<image href>`.
+
+### How do I uninstall Ocula and restore original Windows handlers?
+Run the standard Windows uninstaller (for `.exe`, `.msi`, or `.msix`) or `Uninstall-Ocula.cmd` (for `.zip`). `ocula-ctl.exe` removes Ocula's COM/WIC/Media Foundation keys and restores any backed-up `ShellEx` or `Content Type` values from `Software\Ocula\Backup`.
 
 ---
 
