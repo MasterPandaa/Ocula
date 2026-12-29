@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="Ocula"
+      Manufacturer="Ocula Contributors"
+      Version="$(var.ProductVersion)"
+      UpgradeCode="9C7A2F40-6B1E-4D83-A154-2E9F8B70D112"
+      Scope="perMachine"
+      InstallerVersion="500"
+      Compressed="yes">
+
+    <MajorUpgrade
+        DowngradeErrorMessage="A newer version of Ocula is already installed."
+        Schedule="afterInstallInitialize" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Icon Id="OculaIcon.ico" SourceFile="..\..\assets\windows\ocula.ico" />
+    <Property Id="ARPPRODUCTICON" Value="OculaIcon.ico" />
+
+    <StandardDirectory Id="$(var.ProgramFilesDir)">
+      <Directory Id="INSTALLFOLDER" Name="Ocula" />
+    </StandardDirectory>
+
+    <ComponentGroup Id="OculaCoreFiles" Directory="INSTALLFOLDER">
+      <Component Id="CmpOculaShell" Guid="*">
+        <File Id="FileOculaShell" Source="$(var.PayloadDir)\ocula_shell.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="CmpOculaWic" Guid="*">
+        <File Id="FileOculaWic" Source="$(var.PayloadDir)\ocula_wic.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="CmpOculaMf" Guid="*">
+        <File Id="FileOculaMf" Source="$(var.PayloadDir)\ocula_mf.dll" KeyPath="yes" />
+      </Component>
+      <Component Id="CmpOculaCtl" Guid="*">
+        <File Id="FileOculaCtl" Source="$(var.PayloadDir)\ocula-ctl.exe" KeyPath="yes" />
+      </Component>
+      <Component Id="CmpNotices" Guid="*">
+        <File Id="FileNotices" Source="$(var.PayloadDir)\THIRD_PARTY_NOTICES.md" KeyPath="yes" />
+      </Component>
+      <Files Include="$(var.PayloadDir)\*.dll">
+        <Exclude Files="$(var.PayloadDir)\ocula_*.dll" />
+      </Files>
+    </ComponentGroup>
+
+    <!-- Plug-and-Play deferred registration via native ocula-ctl.exe (0 background services). -->
+    <CustomAction
+        Id="RegisterOcula"
+        FileRef="FileOculaCtl"
+        ExeCommand='install --scope machine --dir "[INSTALLFOLDER]"'
+        Execute="deferred"
+        Impersonate="no"
+        Return="check" />
+
+    <CustomAction
+        Id="UnregisterOcula"
+        FileRef="FileOculaCtl"
+        ExeCommand="uninstall --scope machine"
+        Execute="deferred"
+        Impersonate="no"
+        Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="UnregisterOcula" Before="RemoveFiles" Condition="REMOVE=&quot;ALL&quot;" />
+      <Custom Action="RegisterOcula" Before="InstallFinalize" Condition="NOT Installed OR REINSTALL" />
+    </InstallExecuteSequence>
+
+    <Feature Id="MainFeature" Title="Ocula Native Image and Video Extensions" Level="1">
+      <ComponentGroupRef Id="OculaCoreFiles" />
+    </Feature>
+  </Package>
+</Wix>

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+
+PackageIdentifier: Ocula.Ocula
+PackageVersion: 0.1.0.0
+PackageLocale: en-US
+Publisher: Ocula Contributors
+PublisherUrl: https://github.com/MasterPandaa/Ocula
+PackageName: Ocula
+PackageUrl: https://github.com/MasterPandaa/Ocula
+License: MIT OR Apache-2.0
+ShortDescription: Native Windows image and video codec extensions for File Explorer, Photos, and Media Player.
+Description: |-
+  Ocula provides lightweight, memory-safe Rust COM extensions (Shell, WIC, and Media Foundation)
+  enabling native thumbnails, metadata, viewing, and playback for WebP, SVG, JPEG XL, PSD, HEIC/HEIF,
+  AVIF, camera RAW, AI, EPS, HEVC, AV1, VP9, MPEG-2, FLV, ProRes, DNxHD/DNxHR, RealVideo, and Theora
+  directly inside Windows 10 and Windows 11 built-in apps.
+Tags:
+  - codec
+  - image
+  - video
+  - wic
+  - media-foundation
+  - thumbnail
+  - heic
+  - avif
+  - jxl
+  - raw
+  - webp
+  - svg
+  - psd
+ReleaseNotes: |-
+  Initial release candidate (0.1.0.0):
+  - All 9 image format families (pure-Rust decoders)
+  - All 9 video codec families (FFmpeg LGPL with D3D11VA + software fallback)
+  - Native Explorer thumbnails/properties (ocula_shell.dll), WIC (ocula_wic.dll), and MF (ocula_mf.dll)
+  - Fuzz-hardened and leak-verified via 10,000-iteration stress test
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

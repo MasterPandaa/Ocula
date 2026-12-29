@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+    xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+    xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+    xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+    xmlns:uap4="http://schemas.microsoft.com/appx/manifest/uap/windows10/4"
+    xmlns:wincap3="http://schemas.microsoft.com/appx/manifest/foundation/windows10/windowscapabilities/3"
+    xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+    xmlns:com4="http://schemas.microsoft.com/appx/manifest/com/windows10/4"
+    xmlns:desktop2="http://schemas.microsoft.com/appx/manifest/desktop/windows10/2"
+    xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+    IgnorableNamespaces="uap uap3 uap4 wincap3 com com4 desktop2 rescap">
+
+  <Identity
+      Name="Ocula.ImageAndShellExtensions"
+      Publisher="CN=OculaDev"
+      Version="0.1.0.0"
+      ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>Ocula Image Codecs and Shell Extensions</DisplayName>
+    <PublisherDisplayName>Ocula Contributors</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Applications>
+    <Application Id="OculaCodecExtension" Executable="ocula-ctl.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+          DisplayName="Ocula"
+          Description="Native image decoders (WIC), video codecs (Media Foundation), thumbnails, and metadata handlers for Windows."
+          BackgroundColor="#0D1117"
+          AppListEntry="none"
+          Square150x150Logo="Assets\Square150x150Logo.png"
+          Square44x44Logo="Assets\Square44x44Logo.png" />
+
+      <Extensions>
+        <!--
+          Windows 10/11 AppX schema note:
+          The Windows 10/11 XSD defines `windows.mediaCodec` (for MF video/audio) but does not
+          define a standalone `windows.imageCodec` extension category. WIC image decoders are
+          registered via Packaged COM (`windows.comServer`) implementing CATID_WICBitmapDecoders
+          ({7ED96837-96F0-4812-B211-F13C24117ED3}) so AppContainer hosts such as Windows Photos
+          can activate them without modifying legacy HKCR keys.
+        -->
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:SurrogateServer DisplayName="Ocula Shell Handlers">
+              <com:Class
+                  Id="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e301"
+                  DisplayName="Ocula Thumbnail Provider"
+                  Path="ocula_shell.dll"
+                  ThreadingModel="STA" />
+              <com:Class
+                  Id="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e302"
+                  DisplayName="Ocula Property Store"
+                  Path="ocula_shell.dll"
+                  ThreadingModel="STA" />
+            </com:SurrogateServer>
+          </com:ComServer>
+        </com:Extension>
+
+        <com4:Extension Category="windows.comServer">
+          <com4:ComServer>
+            <com4:InProcessServer Path="ocula_wic.dll">
+              <com4:Class Id="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e400" DisplayName="Ocula WIC Auto Decoder" ThreadingModel="Both">
+                <com4:ImplementedCategories>
+                  <com4:ImplementedCategory Id="7ed96837-96f0-4812-b211-f13c24117ed3" />
+                </com4:ImplementedCategories>
+              </com4:Class>
+              <com4:Class Id="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e401" DisplayName="Ocula WebP WIC Decoder" ThreadingModel="Both">
+                <com4:ImplementedCategories>
+                  <com4:ImplementedCategory Id="7ed96837-96f0-4812-b211-f13c24117ed3" />
+                </com4:ImplementedCategories>
+              </com4:Class>
+              <com4:Class Id="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e402" DisplayName="Ocula SVG WIC Decoder" ThreadingModel="Both">
+                <com4:ImplementedCategories>
+                  <com4:ImplementedCategory Id="7ed96837-96f0-4812-b211-f13c24117ed3" />
+                </com4:ImplementedCategories>
+              </com4:Class>
+              <com4:Class Id="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e403" DisplayName="Ocula JPEG XL WIC Decoder" ThreadingModel="Both">
+                <com4:ImplementedCategories>
+                  <com4:ImplementedCategory Id="7ed96837-96f0-4812-b211-f13c24117ed3" />
+                </com4:ImplementedCategories>
+              </com4:Class>
+              <com4:Class Id="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e404" DisplayName="Ocula PSD WIC Decoder" ThreadingModel="Both">
+                <com4:ImplementedCategories>
+                  <com4:ImplementedCategory Id="7ed96837-96f0-4812-b211-f13c24117ed3" />
+                </com4:ImplementedCategories>
+              </com4:Class>
+              <com4:Class Id="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e405" DisplayName="Ocula HEIF WIC Decoder" ThreadingModel="Both">
+                <com4:ImplementedCategories>
+                  <com4:ImplementedCategory Id="7ed96837-96f0-4812-b211-f13c24117ed3" />
+                </com4:ImplementedCategories>
+              </com4:Class>
+              <com4:Class Id="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e406" DisplayName="Ocula AVIF WIC Decoder" ThreadingModel="Both">
+                <com4:ImplementedCategories>
+                  <com4:ImplementedCategory Id="7ed96837-96f0-4812-b211-f13c24117ed3" />
+                </com4:ImplementedCategories>
+              </com4:Class>
+              <com4:Class Id="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e407" DisplayName="Ocula RAW WIC Decoder" ThreadingModel="Both">
+                <com4:ImplementedCategories>
+                  <com4:ImplementedCategory Id="7ed96837-96f0-4812-b211-f13c24117ed3" />
+                </com4:ImplementedCategories>
+              </com4:Class>
+              <com4:Class Id="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e408" DisplayName="Ocula AI WIC Decoder" ThreadingModel="Both">
+                <com4:ImplementedCategories>
+                  <com4:ImplementedCategory Id="7ed96837-96f0-4812-b211-f13c24117ed3" />
+                </com4:ImplementedCategories>
+              </com4:Class>
+              <com4:Class Id="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e409" DisplayName="Ocula EPS WIC Decoder" ThreadingModel="Both">
+                <com4:ImplementedCategories>
+                  <com4:ImplementedCategory Id="7ed96837-96f0-4812-b211-f13c24117ed3" />
+                </com4:ImplementedCategories>
+              </com4:Class>
+            </com4:InProcessServer>
+            <com4:InProcessServer Path="ocula_mf.dll">
+              <com4:Class Id="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e601" DisplayName="Ocula Media Foundation Byte Stream Handler" ThreadingModel="Both" />
+              <com4:Class Id="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e602" DisplayName="Ocula Media Foundation Video Decoder MFT" ThreadingModel="Both" />
+            </com4:InProcessServer>
+          </com4:ComServer>
+        </com4:Extension>
+
+        <!-- Media Foundation video decoder codec registration -->
+        <uap4:Extension Category="windows.mediaCodec">
+          <uap4:MediaCodec
+              DisplayName="Ocula Video Decoder"
+              Description="FFmpeg LGPL Media Foundation video decoder with D3D11VA hardware acceleration and software fallback."
+              Category="videoDecoder"
+              wincap3:ActivatableClassId="Ocula.VideoDecoder"
+              wincap3:Path="ocula_mf.dll">
+            <uap4:MediaEncodingProperties>
+              <uap4:InputTypes>
+                <uap4:InputType SubType="43564548-0000-0010-8000-00aa00389b71" />
+                <uap4:InputType SubType="31305641-0000-0010-8000-00aa00389b71" />
+                <uap4:InputType SubType="30395056-0000-0010-8000-00aa00389b71" />
+                <uap4:InputType SubType="e06d8026-db46-11cf-b4d1-00805f6cbbea" />
+                <uap4:InputType SubType="34363248-0000-0010-8000-00aa00389b71" />
+                <uap4:InputType SubType="FLV1" />
+                <uap4:InputType SubType="VP6F" />
+                <uap4:InputType SubType="apcn" />
+                <uap4:InputType SubType="apch" />
+                <uap4:InputType SubType="ap4h" />
+                <uap4:InputType SubType="apcs" />
+                <uap4:InputType SubType="apco" />
+                <uap4:InputType SubType="ap4x" />
+                <uap4:InputType SubType="AVdn" />
+                <uap4:InputType SubType="RV30" />
+                <uap4:InputType SubType="RV40" />
+                <uap4:InputType SubType="THEO" />
+              </uap4:InputTypes>
+              <uap4:OutputTypes>
+                <uap4:OutputType SubType="3231564e-0000-0010-8000-00aa00389b71" />
+              </uap4:OutputTypes>
+            </uap4:MediaEncodingProperties>
+          </uap4:MediaCodec>
+        </uap4:Extension>
+
+        <!-- Declarative AppExtension advertising Ocula's WIC image codec metadata -->
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension
+              Name="com.microsoft.windows.imagecodec"
+              Id="Ocula.ImageCodec"
+              DisplayName="Ocula Image Codecs"
+              Description="WIC decoders for WebP, SVG, JPEG XL, PSD, HEIF, AVIF, RAW, AI, and EPS">
+            <uap3:Properties>
+              <DecoderDll>ocula_wic.dll</DecoderDll>
+              <Formats>.webp;.svg;.jxl;.psd;.psb;.heic;.heif;.avif;.cr2;.cr3;.nef;.arw;.dng;.orf;.rw2;.ai;.eps</Formats>
+              <AutoDecoderClsid>{7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e400}</AutoDecoderClsid>
+            </uap3:Properties>
+          </uap3:AppExtension>
+        </uap3:Extension>
+
+        <!-- Explorer ThumbnailHandler and DesktopPropertyHandler for supported images -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="ocula-images">
+            <uap:DisplayName>Ocula Supported Images</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType ContentType="image/webp">.webp</uap:FileType>
+              <uap:FileType ContentType="image/svg+xml">.svg</uap:FileType>
+              <uap:FileType ContentType="image/jxl">.jxl</uap:FileType>
+              <uap:FileType ContentType="image/vnd.adobe.photoshop">.psd</uap:FileType>
+              <uap:FileType ContentType="image/heic">.heic</uap:FileType>
+              <uap:FileType ContentType="image/heif">.heif</uap:FileType>
+              <uap:FileType ContentType="image/avif">.avif</uap:FileType>
+              <uap:FileType>.cr2</uap:FileType>
+              <uap:FileType>.cr3</uap:FileType>
+              <uap:FileType>.nef</uap:FileType>
+              <uap:FileType>.arw</uap:FileType>
+              <uap:FileType>.dng</uap:FileType>
+              <uap:FileType>.orf</uap:FileType>
+              <uap:FileType>.rw2</uap:FileType>
+              <uap:FileType>.ai</uap:FileType>
+              <uap:FileType>.eps</uap:FileType>
+            </uap:SupportedFileTypes>
+            <desktop2:ThumbnailHandler Clsid="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e301" />
+            <desktop2:DesktopPropertyHandler Clsid="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e302" />
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+
+        <!-- Explorer ThumbnailHandler and DesktopPropertyHandler for supported videos -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="ocula-videos">
+            <uap:DisplayName>Ocula Supported Videos</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType ContentType="video/mp4">.mp4</uap:FileType>
+              <uap:FileType ContentType="video/quicktime">.mov</uap:FileType>
+              <uap:FileType ContentType="video/x-matroska">.mkv</uap:FileType>
+              <uap:FileType ContentType="video/webm">.webm</uap:FileType>
+              <uap:FileType ContentType="video/x-flv">.flv</uap:FileType>
+              <uap:FileType ContentType="video/ogg">.ogv</uap:FileType>
+              <uap:FileType>.mxf</uap:FileType>
+              <uap:FileType>.rmvb</uap:FileType>
+              <uap:FileType>.rm</uap:FileType>
+              <uap:FileType>.vob</uap:FileType>
+              <uap:FileType>.m2ts</uap:FileType>
+              <uap:FileType>.ts</uap:FileType>
+              <uap:FileType>.mpg</uap:FileType>
+              <uap:FileType>.mpeg</uap:FileType>
+            </uap:SupportedFileTypes>
+            <desktop2:ThumbnailHandler Clsid="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e301" />
+            <desktop2:DesktopPropertyHandler Clsid="7f4b2c10-9d3e-4a81-b6e2-1c5a8d90e302" />
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

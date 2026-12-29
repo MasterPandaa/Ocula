@@ -1,0 +1,31 @@
+1 24 "ocula_ctl.manifest"
+1 ICON "../../assets/windows/ocula.ico"
+
+1 VERSIONINFO
+ FILEVERSION 0,1,0,0
+ PRODUCTVERSION 0,1,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x00040004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Ocula Contributors\0"
+            VALUE "FileDescription", "Ocula Native Registration and Plug-and-Play Manager\0"
+            VALUE "FileVersion", "0.1.0.0\0"
+            VALUE "InternalName", "ocula-ctl.exe\0"
+            VALUE "LegalCopyright", "Copyright (c) Ocula Contributors. MIT OR Apache-2.0.\0"
+            VALUE "OriginalFilename", "ocula-ctl.exe\0"
+            VALUE "ProductName", "Ocula\0"
+            VALUE "ProductVersion", "0.1.0.0\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

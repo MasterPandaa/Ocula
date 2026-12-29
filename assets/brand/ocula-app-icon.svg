@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" role="img" aria-label="Ocula Windows app icon">
+  <defs>
+    <linearGradient id="ocula-tile-bg" x1="12" y1="8" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A2436" />
+      <stop offset="55%" stop-color="#111722" />
+      <stop offset="100%" stop-color="#0B0F17" />
+    </linearGradient>
+    <linearGradient id="ocula-hood" x1="50" y1="16" x2="50" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F9FC" />
+      <stop offset="100%" stop-color="#D7E1EE" />
+    </linearGradient>
+    <linearGradient id="ocula-core" x1="40" y1="40" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EB0FF" />
+      <stop offset="55%" stop-color="#2B7FFF" />
+      <stop offset="100%" stop-color="#1962D6" />
+    </linearGradient>
+  </defs>
+  <!-- Windows 11 Fluent squircle outer tile (4..96, rx=22) -->
+  <rect x="4" y="4" width="92" height="92" rx="22" fill="url(#ocula-tile-bg)" />
+  <!-- Concentric inner cobalt-glass rim highlight (no thin stroke warning: pure subtle overlay band) -->
+  <path fill="#5BA0FF" fill-opacity="0.22" fill-rule="evenodd" clip-rule="evenodd"
+    d="M26 4H74A22 22 0 0 1 96 26V74A22 22 0 0 1 74 96H26A22 22 0 0 1 4 74V26A22 22 0 0 1 26 4ZM26 6.5A19.5 19.5 0 0 0 6.5 26V74A19.5 19.5 0 0 0 26 93.5H74A19.5 19.5 0 0 0 93.5 74V26A19.5 19.5 0 0 0 74 6.5H26Z" />
+  <!-- Canonical Concept B Optical Shutter scaled cleanly inside tile (R=34, r=20, slit y=44..56) -->
+  <path fill="url(#ocula-hood)" d="M16.5 44A34 34 0 0 1 83.5 44H69A20 20 0 0 0 31 44H16.5Z" />
+  <path fill="url(#ocula-hood)" d="M83.5 56A34 34 0 0 1 16.5 56H31A20 20 0 0 0 69 56H83.5Z" />
+  <!-- Luminous Cobalt Optical Glass pixel sensor core -->
+  <rect x="40" y="40" width="20" height="20" rx="5" fill="url(#ocula-core)" />
+</svg>

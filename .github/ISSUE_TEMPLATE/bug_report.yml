@@ -1,0 +1,49 @@
+name: Bug Report
+description: Report a decoding failure, thumbnail issue, crash, or installer problem.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue. For security vulnerabilities (memory corruption, arbitrary file read, or privilege escalation), please report privately via **Security -> Report a vulnerability** instead of opening a public issue.
+  - type: input
+    id: ocula-version
+    attributes:
+      label: Ocula Version & Package Format
+      placeholder: "e.g., 0.1.0 (.exe / .msi / .msix / .zip / built from source)"
+    validations:
+      required: true
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows Version & Architecture
+      placeholder: "e.g., Windows 11 24H2 (x64) / Windows 10 22H2 (arm64)"
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Area
+      options:
+        - File Explorer Thumbnails / Properties (ocula_shell.dll)
+        - Windows Photos / WIC (ocula_wic.dll)
+        - Windows Media Player / Media Foundation (ocula_mf.dll)
+        - Installer / Registration (ocula-ctl.exe / .exe / .msi / .msix / .zip)
+        - CLI / Build / Packaging
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Describe the expected behavior versus what actually happened, including the file extension/codec.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce & Sample Info
+      description: Share minimal reproduction steps, `ocula-ctl status` output, or a safe sample file / generator command.
+    validations:
+      required: true

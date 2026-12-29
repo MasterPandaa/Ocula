@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 100" fill="none" role="img" aria-label="Ocula horizontal lockup light">
+  <!-- Optical Shutter Mark -->
+  <path fill="#121821" d="M9.5 43A41 41 0 0 1 90.5 43H74A25 25 0 0 0 26 43H9.5Z" />
+  <path fill="#121821" d="M90.5 57A41 41 0 0 1 9.5 57H26A25 25 0 0 0 74 57H90.5Z" />
+  <rect x="38" y="38" width="24" height="24" rx="6" fill="#2B7FFF" />
+  <!-- Custom Outlined Geometric Wordmark: O C U L A (zero live text elements) -->
+  <path fill="#121821" fill-rule="evenodd" clip-rule="evenodd"
+    d="M143 27A23 23 0 1 1 143 73A23 23 0 1 1 143 27ZM143 35A15 15 0 1 0 143 65A15 15 0 1 0 143 35Z" />
+  <path fill="#121821" d="M217 33.5A23 23 0 1 0 217 66.5L211.5 60.5A15 15 0 1 1 211.5 39.5Z" />
+  <path fill="#121821" d="M230 28H238V54A11 11 0 0 0 260 54V28H268V54A19 19 0 0 1 230 54V28Z" />
+  <path fill="#121821" d="M282 28H290V64H312V72H282V28Z" />
+  <path fill="#121821" fill-rule="evenodd" clip-rule="evenodd"
+    d="M335 28H343L360 72H351L347 61H331L327 72H318L335 28ZM339 38L333.5 54H344.5L339 38Z" />
+</svg>

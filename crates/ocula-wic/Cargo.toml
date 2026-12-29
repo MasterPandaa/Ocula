@@ -1,0 +1,24 @@
+[package]
+name = "ocula-wic"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Native Windows Imaging Component (WIC) decoder COM DLL for Ocula."
+
+[lib]
+name = "ocula_wic"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+debug-log = []
+
+[dependencies]
+ocula-core.workspace = true
+ocula-decoders-image.workspace = true
+windows.workspace = true
+windows-core.workspace = true
+
+[lints]
+workspace = true

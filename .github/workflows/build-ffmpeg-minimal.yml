@@ -1,0 +1,68 @@
+name: Build Minimal LGPL FFmpeg
+
+on:
+  workflow_dispatch:
+    inputs:
+      ffmpeg_version:
+        description: "FFmpeg release version"
+        default: "8.1"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: windows-2022
+            msystem: MINGW64
+            packages: mingw-w64-x86_64-gcc mingw-w64-x86_64-nasm mingw-w64-x86_64-pkgconf make diffutils curl xz
+          - arch: x86
+            runner: windows-2022
+            msystem: MINGW32
+            packages: mingw-w64-i686-gcc mingw-w64-i686-nasm mingw-w64-i686-pkgconf make diffutils curl xz
+          - arch: arm64
+            runner: windows-2022
+            msystem: CLANGARM64
+            packages: mingw-w64-clang-aarch64-clang mingw-w64-clang-aarch64-llvm mingw-w64-clang-aarch64-pkgconf make diffutils curl xz
+
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: msys2 {0}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: ${{ matrix.msystem }}
+          update: true
+          install: ${{ matrix.packages }}
+
+      - name: Build minimal LGPL FFmpeg (${{ matrix.arch }})
+        env:
+          FFMPEG_VERSION: ${{ github.event.inputs.ffmpeg_version || '8.1' }}
+        run: |
+          chmod +x scripts/build-ffmpeg-minimal-lgpl.sh
+          ./scripts/build-ffmpeg-minimal-lgpl.sh "${{ matrix.arch }}" "dist/ffmpeg-${{ matrix.arch }}"
+
+      - name: Package zip and SHA-256
+        shell: pwsh
+        run: |
+          $arch = "${{ matrix.arch }}"
+          $zip = "dist/ocula-ffmpeg-minimal-${{ github.event.inputs.ffmpeg_version || '8.1' }}-${arch}-lgpl.zip"
+          Compress-Archive -Path "dist/ffmpeg-${arch}/*" -DestinationPath $zip -Force
+          $hash = (Get-FileHash -Algorithm SHA256 -Path $zip).Hash.ToLowerInvariant()
+          "$hash  $(Split-Path -Leaf $zip)" | Set-Content "$zip.sha256" -Encoding ASCII
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ffmpeg-minimal-${{ matrix.arch }}
+          path: |
+            dist/*.zip
+            dist/*.sha256

@@ -1,0 +1,19 @@
+[package]
+name = "ocula-ctl"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Lightweight native Windows registration, AppContainer ACL, and Plug-and-Play manager for Ocula."
+
+[[bin]]
+name = "ocula-ctl"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+windows.workspace = true
+windows-core.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,42 @@
+[package]
+name = "ocula-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+ocula-core = { path = "../crates/ocula-core" }
+ocula-decoders-image = { path = "../crates/ocula-decoders-image" }
+ocula-decoders-video = { path = "../crates/ocula-decoders-video" }
+
+[[bin]]
+name = "fuzz_sniffer"
+path = "fuzz_targets/fuzz_sniffer.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_image_auto"
+path = "fuzz_targets/fuzz_image_auto.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_image_each"
+path = "fuzz_targets/fuzz_image_each.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_video"
+path = "fuzz_targets/fuzz_video.rs"
+test = false
+doc = false
+bench = false

@@ -1,0 +1,17 @@
+[package]
+name = "ocula-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Core traits, magic-byte sniffer, BGRA8 frame types, EXIF orientation, and safety guards for Ocula."
+
+[dependencies]
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

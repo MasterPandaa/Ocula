@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose support for a new image/video format, codec, or Windows integration improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Format Gap
+      description: Which file format, codec, or Windows workflow is currently missing?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the expected behavior in File Explorer, Windows Photos, or Windows Media Player, plus any pure-Rust or LGPL library candidates.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Safety, Size, or Licensing Considerations
+      description: Note any license constraints (MIT/Apache-2.0/LGPL only), patent considerations, or memory/security risks.
+    validations:
+      required: false

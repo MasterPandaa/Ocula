@@ -1,0 +1,41 @@
+[package]
+name = "ocula-decoders-video"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "FFmpeg (LGPL) video probing and representative keyframe thumbnail extraction for Ocula."
+
+[features]
+default = [
+    "codec-hevc",
+    "codec-av1",
+    "codec-vp9",
+    "codec-mpeg2",
+    "codec-flv",
+    "codec-prores",
+    "codec-dnxhd",
+    "codec-realvideo",
+    "codec-theora",
+]
+codec-hevc = []
+codec-av1 = []
+codec-vp9 = []
+codec-mpeg2 = []
+codec-flv = []
+codec-prores = []
+codec-dnxhd = []
+codec-realvideo = []
+codec-theora = []
+
+[build-dependencies]
+cc.workspace = true
+
+[dependencies]
+ocula-core.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

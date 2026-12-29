@@ -1,0 +1,47 @@
+[package]
+name = "ocula-decoders-image"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Pure-Rust feature-gated image decoders (WebP, SVG, JPEG XL, PSD, HEIF, AVIF, RAW, AI, EPS) for Ocula."
+
+[features]
+default = [
+    "format-webp",
+    "format-svg",
+    "format-jxl",
+    "format-psd",
+    "format-heif",
+    "format-avif",
+    "format-raw",
+    "format-ai",
+    "format-eps",
+]
+format-webp = ["dep:image-webp"]
+format-svg = ["dep:resvg"]
+format-jxl = ["dep:jxl-oxide"]
+format-psd = ["dep:psd"]
+format-heif = ["dep:heifer", "heifer/heic"]
+format-avif = ["dep:heifer", "heifer/avif"]
+format-raw = ["dep:rawler", "dep:image"]
+format-ai = ["dep:hayro"]
+format-eps = ["dep:tiff"]
+
+[dependencies]
+ocula-core.workspace = true
+image-webp = { workspace = true, optional = true }
+resvg = { workspace = true, optional = true }
+jxl-oxide = { workspace = true, optional = true }
+psd = { workspace = true, optional = true }
+heifer = { workspace = true, optional = true }
+rawler = { workspace = true, optional = true }
+image = { version = "0.25", default-features = false, optional = true }
+hayro = { workspace = true, optional = true }
+tiff = { workspace = true, optional = true }
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

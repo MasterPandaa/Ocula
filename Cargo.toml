@@ -1,0 +1,77 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ocula-core",
+    "crates/ocula-decoders-image",
+    "crates/ocula-decoders-video",
+    "crates/ocula-shell",
+    "crates/ocula-wic",
+    "crates/ocula-mf",
+    "crates/ocula-cli",
+    "crates/ocula-ctl",
+]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.92"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+[workspace.dependencies]
+ocula-core = { path = "crates/ocula-core" }
+ocula-decoders-image = { path = "crates/ocula-decoders-image" }
+ocula-decoders-video = { path = "crates/ocula-decoders-video" }
+thiserror = "2"
+tracing = "0.1"
+cc = "1"
+image-webp = "0.2"
+resvg = "0.45"
+jxl-oxide = "0.12"
+psd = "0.3"
+heifer = { version = "1.12", default-features = false }
+rawler = "0.8"
+hayro = "0.10"
+tiff = "0.11"
+clap = { version = "4", features = ["derive"] }
+png = "0.18"
+proptest = "1"
+windows = { version = "0.101", features = [
+    "Foundation_Collections",
+    "Media",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Imaging",
+    "Win32_Media_MediaFoundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_EnhancedStorage",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_LibraryLoader",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_System_WinRT",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_Shell_PropertiesSystem",
+] }
+windows-core = "0.101"
+
+[profile.dev]
+debug = 0
+# Keep incremental = true (default) for fast edit-test loops; with debug = 0, incremental stays small (~20-50 MB).
+
+[profile.release]
+opt-level = "s"
+debug = false
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+# Keep default panic = "unwind": COM DLLs require std::panic::catch_unwind at every FFI/COM boundary.

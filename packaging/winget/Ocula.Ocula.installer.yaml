@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+
+PackageIdentifier: Ocula.Ocula
+PackageVersion: 0.1.0.0
+InstallerType: msix
+MinimumOSVersion: 10.0.19041.0
+# Replace PackageFamilyName suffix and SignatureSha256 after production code signing.
+PackageFamilyName: Ocula.ImageAndShellExtensions_0000000000000
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/MasterPandaa/Ocula/releases/download/v0.1.0.0/Ocula_0.1.0.0_x64.msix
+    InstallerSha256: 815E3A2D8D6371E6172787ECE27FF06E442702BDFEA6C3CBCAFC396A901C94E7
+    SignatureSha256: 0000000000000000000000000000000000000000000000000000000000000000
+  - Architecture: arm64
+    InstallerUrl: https://github.com/MasterPandaa/Ocula/releases/download/v0.1.0.0/Ocula_0.1.0.0_arm64.msix
+    InstallerSha256: 0000000000000000000000000000000000000000000000000000000000000000
+    SignatureSha256: 0000000000000000000000000000000000000000000000000000000000000000
+ManifestType: installer
+ManifestVersion: 1.6.0

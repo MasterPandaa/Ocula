@@ -1,0 +1,73 @@
+name: Ocula Multi-Format Windows Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (4-part, e.g. 0.1.0.0)"
+        default: "0.1.0.0"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-packages:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            target: x86_64-pc-windows-msvc
+          - arch: x86
+            target: i686-pc-windows-msvc
+          - arch: arm64
+            target: aarch64-pc-windows-msvc
+
+    runs-on: windows-2022
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain & target (${{ matrix.target }})
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Install WiX Toolset v5 & Inno Setup 6
+        shell: pwsh
+        run: |
+          dotnet tool install --global wix --version 5.0.2
+          choco install innosetup -y --no-progress
+
+      - name: Fetch LGPL FFmpeg (${{ matrix.arch }})
+        shell: pwsh
+        run: |
+          if ("${{ matrix.arch }}" -eq "x86") {
+            Write-Output "Provide x86 minimal LGPL FFmpeg archive via OCULA_FFMPEG_X86_URL secret/var."
+            if ($env:OCULA_FFMPEG_X86_URL) {
+              .\scripts\fetch-ffmpeg-lgpl.ps1 -Arch x86 -Url $env:OCULA_FFMPEG_X86_URL -ExpectedSha256 $env:OCULA_FFMPEG_X86_SHA256
+            } else {
+              throw "OCULA_FFMPEG_X86_URL is not configured."
+            }
+          } else {
+            .\scripts\fetch-ffmpeg-lgpl.ps1 -Arch "${{ matrix.arch }}"
+          }
+
+      - name: Build release artifacts (${{ matrix.arch }})
+        shell: pwsh
+        run: |
+          cargo build --release --target ${{ matrix.target }} -p ocula-shell -p ocula-wic -p ocula-mf -p ocula-ctl -p ocula-cli
+
+      - name: Pack .zip, .msi, .exe, and .msix (${{ matrix.arch }})
+        shell: pwsh
+        run: |
+          $ver = "${{ github.event.inputs.version || '0.1.0.0' }}"
+          .\packaging\build-all-releases.ps1 -Architectures @("${{ matrix.arch }}") -Formats @("zip", "msi", "exe", "msix") -Version $ver -SkipCargoBuild
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocula-${{ matrix.arch }}-packages
+          path: |
+            target/release-dist/*
+            target/release-msix/*

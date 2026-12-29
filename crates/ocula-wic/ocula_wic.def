@@ -1,0 +1,6 @@
+EXPORTS
+    DllGetClassObject      PRIVATE
+    DllCanUnloadNow        PRIVATE
+    ocula_wic_decode_image PRIVATE
+    ocula_wic_probe_image  PRIVATE
+    ocula_wic_free_image   PRIVATE

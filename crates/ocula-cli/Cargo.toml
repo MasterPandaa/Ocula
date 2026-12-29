@@ -1,0 +1,23 @@
+[package]
+name = "ocula-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Internal CLI harness for decoding, benchmarking, video probing, and isolated COM DLL testing."
+
+[[bin]]
+name = "ocula-cli"
+path = "src/main.rs"
+
+[dependencies]
+ocula-core.workspace = true
+ocula-decoders-image.workspace = true
+ocula-decoders-video.workspace = true
+clap.workspace = true
+png.workspace = true
+windows.workspace = true
+windows-core.workspace = true
+
+[lints]
+workspace = true
